@@ -1580,7 +1580,7 @@ function startGrabada() {
     <div style="background:linear-gradient(135deg,#1f2a44,#5b8cf0);border-radius:12px;padding:14px 18px;color:#fff;font-size:13px;margin-bottom:16px;line-height:1.7">
       <div style="font-weight:800;font-size:15px;margin-bottom:6px">📋 En resumen (3 pasos)</div>
       1️⃣ Pídele <b>nombre completo + correo</b> (mensaje 1). <b>Sin formulario.</b><br>
-      2️⃣ Ponlo en el panel: <b>Grabadas → Dar acceso</b> (pasos abajo).<br>
+      2️⃣ Ponlo en el panel: <b>Grabadas → Dar acceso</b>, con <b>monto y cómo pagó</b> (pasos abajo).<br>
       3️⃣ Avísale que ya tiene acceso (mensaje 2).
     </div>
     <div style="background:#e8f5e9;border-left:3px solid #2ECC80;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--gray);margin-bottom:12px;line-height:1.6">
@@ -1595,9 +1595,10 @@ function startGrabada() {
       ${stepLi(3, 'Busca el recuadro <b>"Dar acceso a una clase grabada"</b>.')}
       ${stepLi(4, 'En <b>Clase</b> elige la que pagó (por ejemplo <b>El ABC del split sagital</b>).')}
       ${stepLi(5, 'En <b>Personas</b> escribe en una sola línea: <b>Nombre Apellido, correo</b><br>Ejemplo: <code>Adriana Pérez, adriana@gmail.com</code>')}
-      ${stepLi(6, 'Deja marcado <b>"Avisarles por correo que ya tienen acceso"</b>.')}
-      ${stepLi(7, 'Toca <b>Dar acceso</b>. Arriba debe salir <b>"Acceso dado a 1 persona"</b>. Si sale "ya lo tenían", esa persona ya tenía la clase.')}
-      ${stepLi(8, 'Mándale el <b>mensaje 2</b> de arriba.')}
+      ${stepLi(6, '<b>Registra la venta</b> en la misma pantalla: elige la moneda (<b>$</b> o <b>S/</b>), escribe <b>cuánto pagó</b> (ej. 20) y <b>cómo pagó</b> (Link de Culqi, Yape, Plin, Transferencia…). Así cuenta como venta en los números de Cami.')}
+      ${stepLi(7, 'Deja marcado <b>"Avisarles por correo que ya tienen acceso"</b>.')}
+      ${stepLi(8, 'Toca <b>Dar acceso</b>. Arriba debe salir <b>"Acceso dado a 1 persona"</b>. Si sale "ya lo tenían", esa persona ya tenía la clase.')}
+      ${stepLi(9, 'Mándale el <b>mensaje 2</b> de arriba.')}
     </div>
     <div style="margin-top:18px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--dark)">⚠️ Ojo</div>
     <div style="font-size:13px;color:var(--gray);line-height:1.7;background:#fff7e6;border-left:3px solid #F0A020;border-radius:0 8px 8px 0;padding:12px 16px">
@@ -1605,6 +1606,8 @@ function startGrabada() {
       • <b>No mandes el formulario de grupales</b> (inscripcion-grupales): ese es solo para quien compra clases en vivo.<br>
       • Revisa bien el correo antes de tocar "Dar acceso": si tiene un error, no va a poder ver la clase.<br>
       • El ABC grabado <b>no trae certificado</b> (el certificado era solo para quien fue en vivo).<br>
+      • Si no pones el monto, <b>no cuenta como venta</b>. Solo va 0 y "Regalo / sin cobro" si de verdad no pagó.<br>
+      • Anota la venta en el grupo de cierres como siempre.
       • Anota la venta en el grupo de cierres como siempre.
     </div>
     <div style="text-align:center;margin-top:24px;margin-bottom:80px">
