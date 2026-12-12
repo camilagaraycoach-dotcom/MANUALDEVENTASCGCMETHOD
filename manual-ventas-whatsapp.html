@@ -226,6 +226,11 @@ button,.copy-btn{-webkit-user-select:none;user-select:none}
             <div class="quick-card-title" style="color:#fff">Guion nuevo: preguntar antes de vender</div>
             <div class="quick-card-desc" style="color:rgba(255,255,255,.85)">Nuevo 10-nov · los 6 pasos con mensajes según el objetivo: split, arcos, acrobacias, flexibilidad</div>
           </button>
+          <button class="quick-card" style="background:linear-gradient(135deg,#1f2a44,#5b8cf0);border-color:transparent;color:#fff;grid-column:1/-1" onclick="startGrabada()">
+            <div class="quick-card-icon">🎬</div>
+            <div class="quick-card-title" style="color:#fff">Pagó una clase grabada por link o Yape → dar el acceso</div>
+            <div class="quick-card-desc" style="color:rgba(255,255,255,.88)">Nuevo 12-dic · ej. El ABC del split sagital · qué pedirle, dónde ponerlo en el panel y qué mandarle</div>
+          </button>
           <button class="quick-card" style="background:linear-gradient(135deg,#f0582a,#d6409a,#5b8cf0);border-color:transparent;color:#fff;grid-column:1/-1" onclick="startWorkshop()">
             <div class="quick-card-icon">🔥</div>
             <div class="quick-card-title" style="color:#fff">Workshops presenciales: Desbloquea tu split</div>
@@ -616,7 +621,7 @@ function buildMsgs(rec) {
       {key:'tiempo', label:'⏰ Poco tiempo',
        f:'Y se adapta a tu agenda: clases de 1 hora, con horarios de mañana, tarde y noche, y si un día no llegas tienes la biblioteca de clases grabadas.'}
     ];
-    const EQUIPO = m('Entrena con un equipo de entrenadores formados por Cami: le corrigen la técnica en vivo y las clases son semi-personalizadas, porque el coach adapta cada ejercicio a lo que necesita 💪', 'Entrenas con un equipo de entrenadores formados por Cami: te corrigen la técnica en vivo y las clases son semi-personalizadas, porque el coach adapta cada ejercicio a lo que necesitas 💪');
+    const EQUIPO = m('Las clases son en vivo por Zoom con un equipo de entrenadores formados por Cami: le corrigen la técnica en vivo y, después de cada clase, le envían un feedback por nuestra plataforma con cómo le fue y qué trabajar en la siguiente 💪', 'Las clases son en vivo por Zoom con un equipo de entrenadores formados por Cami: te corrigen la técnica en vivo y, después de cada clase, te envían un feedback por nuestra plataforma con cómo te fue y qué trabajar en la siguiente 💪');
     const cierre1 = isExt
       ? `¿Desde qué país ${m('nos escriben','nos escribes')}? Así ${m('les','te')} paso el horario de ${m('su','tu')} zona 📍`
       : isLima
@@ -750,7 +755,7 @@ function buildMsgs(rec) {
           key:'lesion',
           label:'🩹 Tiene lesión, desgarro, hernia o dolor',
           txt:`¡Gracias por contarnos, [nombre]! 💛 ${v('Quiero','Queremos')} ${m('acompañarlos a que vuelva a moverse','acompañarte a volver a moverte')} con confianza.\n\nPara cuidar bien ${m('su','tu')} salud: nuestras clases son de flexibilidad con técnica y no reemplazan la rehabilitación con ${m('su','tu')} fisioterapeuta.\n\n¿${m('Ya tiene','Ya tienes')} el alta de ${m('su','tu')} médico o fisioterapeuta para volver a entrenar y estirar?`,
-          txt2:`¡Qué buena noticia! 🙌 Trabajamos con progresiones y fortalecimiento muscular, y el coach adapta cada ejercicio y corrige en vivo.\n\n${m('Tienen','Tienes')} dos opciones para empezar:\n• Una clase de prueba de las clases grupales, completamente gratis, para conocer el método (se reserva en cursos.camilagaraycoach.com con nombre y correo)\n• Una clase particular 1:1 con uno de nuestros entrenadores, para ver ${m('su','tu')} caso de cerca (Andrea o Sebastián $40 USD · Cami $60 USD)\n\n¿Qué ${m('prefieren','prefieres')}: la clase de prueba gratis o una clase particular?`,
+          txt2:`¡Qué buena noticia! 🙌 Trabajamos con progresiones y fortalecimiento muscular, y el coach adapta cada ejercicio y corrige en vivo.\n\n${m('Tienen','Tienes')} dos opciones para empezar:\n• El paquete de 4 clases grupales, 1 por semana, para conocer el método (la vigencia empieza con ${m('su','tu')} primera clase)\n• Una clase particular 1:1 con uno de nuestros entrenadores, para ver ${m('su','tu')} caso de cerca (Andrea o Sebastián $40 USD · Cami $60 USD)\n\n¿Qué ${m('prefieren','prefieres')}: el paquete de 4 clases o una clase particular?`,
           note:'Paso 1 (primer mensaje): pregunta SIEMPRE primero por el alta, sin recomendar curso ni paquete. Paso 2 (segundo mensaje): solo si dice que SÍ tiene el alta. Si NO la tiene o sigue en terapia, responde: "¡Mucho ánimo con tu recuperación! 💛 Lo primero es que tengas el alta para entrenar seguro. Cuando te la den, escríbenos y con gusto te ayudamos a empezar 😊" y no insistas. Nunca abras con "no somos rehabilitación" (suena cortante) ni des consejos médicos.'
         },
         {
@@ -772,8 +777,8 @@ function buildMsgs(rec) {
             ? `Gracias por contarme 😊 Solo para entender bien — ¿por qué te parece elevado?`
             : `Gracias por comentarnos 😊 Solo para entender bien — ¿por qué te parece elevado?`,
           txt2: isCami
-            ? `Entiendo perfectamente. Déjame explicarte cómo funciona para que lo veas con otra perspectiva.\n\nUna clase particular de flexibilidad cuesta entre $30 y $60. En el paquete cada clase en vivo te sale entre $8 y $10, con un coach que te corrige — y además accedes a los 3 cursos sin pagar extra.\n\nEs la opción más completa al menor costo por clase 🙌\n\n¿Con cuántas clases por semana podrías comprometerte?`
-            : `Entiendo perfectamente. Déjame explicarte cómo funciona para que lo veas con otra perspectiva.\n\nUna clase particular de flexibilidad cuesta entre $30 y $60. En el paquete cada clase en vivo sale entre $8 y $10, con un coach que corrige en tiempo real — y además accede a los 3 cursos sin pagar extra.\n\nEs la opción más completa al menor costo por clase 🙌\n\n¿Con cuántas clases por semana podría comprometerse?`
+            ? `Entiendo perfectamente. Déjame explicarte cómo funciona para que lo veas con otra perspectiva.\n\nUna clase particular de flexibilidad cuesta entre $30 y $60. En el paquete cada clase en vivo te sale entre $8 y $10, con un coach que te corrige — y después de cada clase te envían un feedback por nuestra plataforma con qué mejorar. Además accedes a los 3 cursos sin pagar extra.\n\nEs la opción más completa al menor costo por clase 🙌\n\n¿Con cuántas clases por semana podrías comprometerte?`
+            : `Entiendo perfectamente. Déjame explicarte cómo funciona para que lo veas con otra perspectiva.\n\nUna clase particular de flexibilidad cuesta entre $30 y $60. En el paquete cada clase en vivo sale entre $8 y $10, con un coach que corrige en tiempo real — y después de cada clase le envían un feedback por nuestra plataforma con qué mejorar. Además accede a los 3 cursos sin pagar extra.\n\nEs la opción más completa al menor costo por clase 🙌\n\n¿Con cuántas clases por semana podría comprometerse?`
         },
         {
           key:'gracias',
@@ -797,7 +802,7 @@ function buildMsgs(rec) {
           key:'consulta',
           label:'👥 "Lo consulto con mi pareja / familia"',
           txt:`¡Claro, me parece perfecto! 😊 ¿Te paso un resumen cortito para que se lo muestres?`,
-          txt2:`Aquí va 👇\n\n✨ CGC METHOD: clases en vivo por Zoom con un coach que corrige en tiempo real\n🎯 Para [objetivo]: [curso]\n📅 [2/3] veces por semana: [8/12] clases por [precio]\n🎁 Incluye la biblioteca de clases grabadas y los 3 cursos\n\nCualquier duda que tengan, ${v('aquí estoy','aquí estamos')} 💛`,
+          txt2:`Aquí va 👇\n\n✨ CGC METHOD: clases en vivo por Zoom con un coach que corrige en tiempo real\n🎙 Después de cada clase, feedback por nuestra plataforma con cómo te fue y qué trabajar\n🎯 Para [objetivo]: [curso]\n📅 [2/3] veces por semana: [8/12] clases por [precio]\n🎁 Incluye la biblioteca de clases grabadas y los 3 cursos\n\nCualquier duda que tengan, ${v('aquí estoy','aquí estamos')} 💛`,
           note:'Otra persona decide: dale algo fácil de reenviar. Completa los corchetes con lo que ya le recomendaste. Si no responde, escríbele a los 2 días: "¿Pudieron verlo juntos?".'
         },
         {
@@ -834,14 +839,14 @@ function buildMsgs(rec) {
     steps.push({
       type:'branch',
       lbl:'¿El lead pregunta por clase de prueba gratis?',
-      note:'Responder solo si lo pregunta — si no, continuar al siguiente paso.',
+      note:'Desde el 28-oct ya NO hay clase de prueba gratis: nunca ofrezcas clases gratis. Responder solo si lo pregunta.',
       opts:[
         {
           key:'si',
           label:'🎁 "¿Hay clase de prueba?"',
           txt: isCami
-            ? `¡Sí, tenemos! Tu primera clase es gratis — sin tarjeta, sin compromiso. Entra a cursos.camilagaraycoach.com, la reservas tú ahí (nombre y correo, nada más) y eliges el curso y el horario que quieras 🎁\n\n¿Te paso el link?`
-            : `¡Sí, tenemos! Su primera clase es gratis — sin tarjeta, sin compromiso. Puede entrar a cursos.camilagaraycoach.com y reservarla ahí mismo (nombre y correo, nada más), eligiendo el curso y el horario que prefiera 🎁\n\n¿Le paso el link?`
+            ? `Por ahora no tenemos clase de prueba gratis, pero puedes empezar con el paquete de 4 clases, 1 por semana: la vigencia empieza con tu primera clase 💛\n\nAquí puedes ver cómo es una clase 👇\nhttps://cursos.camilagaraycoach.com/clases-en-vivo#clase\n\n¿Te paso los precios de tu país?`
+            : `Por ahora no tenemos clase de prueba gratis, pero puede empezar con el paquete de 4 clases, 1 por semana: la vigencia empieza con su primera clase 💛\n\nAquí puede ver cómo es una clase 👇\nhttps://cursos.camilagaraycoach.com/clases-en-vivo#clase\n\n¿Le paso los precios de su país?`
         }
       ]
     });
@@ -1517,12 +1522,12 @@ function showConsultivo(k) {
     { label: '3 · Diagnóstico: qué le frena', note: (k === 'splitab' ? 'En el split abierto trabaja la parte de adentro de los muslos (aductores): nunca le hables de la parte de atrás de la pierna. ' : '') + 'Escucha más de lo que hablas. Si ya lo contó, sáltate esta pregunta.', txt: d.p2 },
     { label: '4 · Solo si ya entrenó antes y no lo logró', note: 'Es la pregunta más importante: que la persona diga con sus palabras lo que le faltó. Si nunca entrenó, manda solo: "¡Ideal! Así empiezas con buena técnica desde el primer día".', txt: 'Te entiendo, llevas un tiempo intentándolo 💛 ¿Qué crees que te faltó para lograrlo?' },
     { label: '5 · Enseñar el método (según su objetivo)', note: 'Conecta con lo que contó. Siempre "nuestro equipo de profesores", nunca "la profe" ni nombres.',
-      txt: 'Eso que me cuentas pasa muchísimo, y tiene solución 💛\n\n' + d.metodo + '\n\nPor eso las clases son en vivo y en grupos pequeños: nuestro equipo de profesores te ve y te corrige en el momento.' },
+      txt: 'Eso que me cuentas pasa muchísimo, y tiene solución 💛\n\n' + d.metodo + '\n\nPor eso las clases son en vivo y en grupos pequeños: nuestro equipo de profesores te ve y te corrige en el momento. Y después de cada clase te envían un feedback por nuestra plataforma, con cómo te fue y qué trabajar en la siguiente 🎙' },
     { label: '6 · Pedir permiso para el precio', note: '', txt: 'Con lo que me contaste, creo que las clases de ' + d.curso + ' te van a ayudar mucho con ' + d.obj + '. ¿Te paso los horarios para tu país y los precios?' },
     { label: '7 · Horario + 2 opciones (una recomendada)', note: 'Manda primero la imagen del horario de su país y la de precios. Solo 2 opciones: muchas hacen que la gente posponga. Fuera de Perú agrega el aproximado en su moneda.',
       txt: 'Te recomiendo 8 clases, 2 por semana, porque así tu cuerpo avanza sin perder lo que trabajaste: $80 USD (aprox. [monto en su moneda]; tu banco lo convierte a su tipo de cambio).\nSi prefieres empezar de a poco, también puedes tomar 4 clases: $45 USD.\nTu paquete empieza recién con tu primera clase. ¿Cuál te acomoda más?' },
     { label: '8 · Cuando elige: link en ese mismo mensaje', note: 'No hagas otra pregunta antes del link. Usa 2 días reales de su horario.', txt: '¡Genial! 🎉 Aquí está tu link para las 8 clases 👉 [link]\nApenas pagues, te llega el acceso para reservar. ¿Tu primera clase sería el [día] o el [día]?' },
-    { label: '9 · Si dice "lo voy a pensar"', note: 'Nunca bajes el precio. Si dice "está caro": "¿por qué te parece elevado?". Si ahora no puede, mándale la comunidad CGC Flex & Acro.', txt: '¡Claro, tómate tu tiempo! 💛 ¿Hay algo que te haga dudar? Así te ayudo a resolverlo.' },
+    { label: '9 · Si dice "lo voy a pensar"', note: 'Nunca bajes el precio. Si dice "está caro": "¿por qué te parece elevado?" y recuérdale que incluye el feedback después de cada clase por la plataforma. Si ahora no puede, mándale la comunidad CGC Flex & Acro.', txt: '¡Claro, tómate tu tiempo! 💛 ¿Hay algo que te haga dudar? Así te ayudo a resolverlo.' },
   ];
   const html = msgs.map((m, i) => { const mi = sm(m.txt); return `<div class="msg-step">
       <div class="msg-head"><div class="msg-num">${i + 1}</div><div class="msg-lbl">${esc(m.label)}</div></div>
@@ -1542,6 +1547,69 @@ function showConsultivo(k) {
     <div style="font-size:13px;font-weight:700;margin-bottom:8px">¿Qué quiere lograr?</div>
     <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">${tab('split', 'Split adelante')}${tab('splitab', 'Split abierto')}${tab('arcos', 'Arcos y espalda')}${tab('acro', 'Acrobacias')}${tab('flex', 'Flexibilidad en general')}</div>
     ${html}
+  </div>`;
+  window.scrollTo(0, 0);
+}
+/* ---------- Clase grabada pagada por link de Culqi, Yape o PayPal a mano → dar acceso (12-dic) ---------- */
+function startGrabada() {
+  show('sc-start', false); show('sc-step', true); show('sc-result', false);
+  window.__cpMsgs = [];
+  const sm = t => { window.__cpMsgs.push(t); return window.__cpMsgs.length - 1; };
+  const msgs = [
+    { label: '1 · Ya pagó → pídele nombre y correo',
+      note: 'NO le mandes ningún formulario (ni el de grupales ni el de inscripción): para una clase grabada solo necesitas su nombre completo y su correo. Con ese correo va a ver la clase.',
+      txt: `¡Listo, [nombre]! Tu pago de *[nombre de la clase]* quedó registrado 🎉\n\nPara activarte la grabación y la guía, ¿me pasas tu nombre completo y tu correo? 📩` },
+    { label: '2 · Ya le diste acceso en el panel → avísale',
+      note: 'Manda esto SOLO después de hacer los pasos de "Dar acceso en el panel" (más abajo).',
+      txt: `¡Ya tienes acceso, [nombre]! 💛\n\nTe llegó un correo (míralo también en spam). Entra aquí con el mismo correo que me diste:\n👉 https://cuenta.camilagaraycoach.com/grabadas\n\nAhí ves la grabación y puedes descargar la guía 📘` },
+    { label: '3 · Si dice que no le llegó o no la ve',
+      note: 'Casi siempre es porque entró con otro correo. Revisa en el panel (Grabadas → Entregas) qué correo quedó registrado.',
+      txt: `Revisemos 💛 ¿Con qué correo entraste? Tiene que ser el mismo que me diste: [correo]` },
+  ];
+  const html = msgs.map((m, i) => { const mi = sm(m.txt); return `<div class="msg-step">
+      <div class="msg-head"><div class="msg-num">${i + 1}</div><div class="msg-lbl">${esc(m.label)}</div></div>
+      <div class="msg-body">${m.note ? `<div class="msg-note" style="margin-bottom:10px">💡 ${esc(m.note)}</div>` : ''}
+        <div class="msg-txt">${esc(m.txt)}</div>
+        <button class="copy-btn" onclick="cpIdx(this,${mi})">📋 Copiar mensaje</button></div></div>`; }).join('');
+  const stepLi = (n, t) => `<div style="display:flex;gap:10px;margin-bottom:9px"><div style="flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad-btn);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center">${n}</div><div style="font-size:13px;color:var(--gray);line-height:1.55">${t}</div></div>`;
+  document.getElementById('sc-step').innerHTML = `<div style="max-width:640px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button onclick="restart()" style="background:none;border:none;cursor:pointer;font-size:22px;color:var(--gray);line-height:1;padding:0">←</button>
+      <div style="font-size:18px;font-weight:800">🎬 Clase grabada pagada por link o Yape</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1f2a44,#5b8cf0);border-radius:12px;padding:14px 18px;color:#fff;font-size:13px;margin-bottom:16px;line-height:1.7">
+      <div style="font-weight:800;font-size:15px;margin-bottom:6px">📋 En resumen (3 pasos)</div>
+      1️⃣ Pídele <b>nombre completo + correo</b> (mensaje 1). <b>Sin formulario.</b><br>
+      2️⃣ Ponlo en el panel: <b>Grabadas → Dar acceso</b> (pasos abajo).<br>
+      3️⃣ Avísale que ya tiene acceso (mensaje 2).
+    </div>
+    <div style="background:#e8f5e9;border-left:3px solid #2ECC80;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--gray);margin-bottom:12px;line-height:1.6">
+      💡 <b>Lo normal:</b> si compra sola en la página con tarjeta, el acceso le llega solo. No haces nada.<br>
+      🛠️ <b>Esta tarjeta es para cuando pagó por otro lado:</b> link de Culqi que le generamos, Yape, Plin o PayPal a mano. Ahí el sistema no sabe quién es: tú le das el acceso.
+    </div>
+    ${html}
+    <div style="margin-top:26px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--dark)">🛠️ Dar acceso en el panel</div>
+    <div style="background:var(--surface,#f9f9f9);border-radius:12px;padding:16px 18px">
+      ${stepLi(1, 'Revisa que el pago <b>llegó de verdad</b> (Culqi, Yape o banco) y que el monto es el correcto. Si no lo puedes ver, pregúntale a Cami.')}
+      ${stepLi(2, 'Entra a <a href="https://cgc-reservas.vercel.app/admin/grabadas" target="_blank" style="color:inherit"><b>Panel → Grabadas</b></a> (en el menú, sección Clases). Se abre la pestaña <b>🎬 Entregas</b>.')}
+      ${stepLi(3, 'Busca el recuadro <b>"Dar acceso a una clase grabada"</b>.')}
+      ${stepLi(4, 'En <b>Clase</b> elige la que pagó (por ejemplo <b>El ABC del split sagital</b>).')}
+      ${stepLi(5, 'En <b>Personas</b> escribe en una sola línea: <b>Nombre Apellido, correo</b><br>Ejemplo: <code>Adriana Pérez, adriana@gmail.com</code>')}
+      ${stepLi(6, 'Deja marcado <b>"Avisarles por correo que ya tienen acceso"</b>.')}
+      ${stepLi(7, 'Toca <b>Dar acceso</b>. Arriba debe salir <b>"Acceso dado a 1 persona"</b>. Si sale "ya lo tenían", esa persona ya tenía la clase.')}
+      ${stepLi(8, 'Mándale el <b>mensaje 2</b> de arriba.')}
+    </div>
+    <div style="margin-top:18px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--dark)">⚠️ Ojo</div>
+    <div style="font-size:13px;color:var(--gray);line-height:1.7;background:#fff7e6;border-left:3px solid #F0A020;border-radius:0 8px 8px 0;padding:12px 16px">
+      • Una clase grabada <b>no es un paquete</b>: no va en "Pagos por confirmar" ni en la ficha como paquete. Va en <b>Grabadas → Dar acceso</b>.<br>
+      • <b>No mandes el formulario de grupales</b> (inscripcion-grupales): ese es solo para quien compra clases en vivo.<br>
+      • Revisa bien el correo antes de tocar "Dar acceso": si tiene un error, no va a poder ver la clase.<br>
+      • El ABC grabado <b>no trae certificado</b> (el certificado era solo para quien fue en vivo).<br>
+      • Anota la venta en el grupo de cierres como siempre.
+    </div>
+    <div style="text-align:center;margin-top:24px;margin-bottom:80px">
+      <button onclick="restart()" style="background:var(--grad-btn);color:#fff;border:none;border-radius:50px;padding:14px 32px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(232,48,42,.35)">🏠 Volver al inicio</button>
+    </div>
   </div>`;
   window.scrollTo(0, 0);
 }
