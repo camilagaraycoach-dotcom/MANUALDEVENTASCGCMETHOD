@@ -226,6 +226,11 @@ button,.copy-btn{-webkit-user-select:none;user-select:none}
             <div class="quick-card-title" style="color:#fff">Guion nuevo: preguntar antes de vender</div>
             <div class="quick-card-desc" style="color:rgba(255,255,255,.85)">Nuevo 10-nov · los 6 pasos con mensajes según el objetivo: split, arcos, acrobacias, flexibilidad</div>
           </button>
+          <button class="quick-card" style="background:linear-gradient(135deg,#1f2a44,#5b8cf0);border-color:transparent;color:#fff;grid-column:1/-1" onclick="startGrabada()">
+            <div class="quick-card-icon">🎬</div>
+            <div class="quick-card-title" style="color:#fff">Pagó una clase grabada por link o Yape → dar el acceso</div>
+            <div class="quick-card-desc" style="color:rgba(255,255,255,.88)">Nuevo 12-dic · ej. El ABC del split sagital · qué pedirle, dónde ponerlo en el panel y qué mandarle</div>
+          </button>
           <button class="quick-card" style="background:linear-gradient(135deg,#f0582a,#d6409a,#5b8cf0);border-color:transparent;color:#fff;grid-column:1/-1" onclick="startWorkshop()">
             <div class="quick-card-icon">🔥</div>
             <div class="quick-card-title" style="color:#fff">Workshops presenciales: Desbloquea tu split</div>
@@ -1542,6 +1547,69 @@ function showConsultivo(k) {
     <div style="font-size:13px;font-weight:700;margin-bottom:8px">¿Qué quiere lograr?</div>
     <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">${tab('split', 'Split adelante')}${tab('splitab', 'Split abierto')}${tab('arcos', 'Arcos y espalda')}${tab('acro', 'Acrobacias')}${tab('flex', 'Flexibilidad en general')}</div>
     ${html}
+  </div>`;
+  window.scrollTo(0, 0);
+}
+/* ---------- Clase grabada pagada por link de Culqi, Yape o PayPal a mano → dar acceso (12-dic) ---------- */
+function startGrabada() {
+  show('sc-start', false); show('sc-step', true); show('sc-result', false);
+  window.__cpMsgs = [];
+  const sm = t => { window.__cpMsgs.push(t); return window.__cpMsgs.length - 1; };
+  const msgs = [
+    { label: '1 · Ya pagó → pídele nombre y correo',
+      note: 'NO le mandes ningún formulario (ni el de grupales ni el de inscripción): para una clase grabada solo necesitas su nombre completo y su correo. Con ese correo va a ver la clase.',
+      txt: `¡Listo, [nombre]! Tu pago de *[nombre de la clase]* quedó registrado 🎉\n\nPara activarte la grabación y la guía, ¿me pasas tu nombre completo y tu correo? 📩` },
+    { label: '2 · Ya le diste acceso en el panel → avísale',
+      note: 'Manda esto SOLO después de hacer los pasos de "Dar acceso en el panel" (más abajo).',
+      txt: `¡Ya tienes acceso, [nombre]! 💛\n\nTe llegó un correo (míralo también en spam). Entra aquí con el mismo correo que me diste:\n👉 https://cuenta.camilagaraycoach.com/grabadas\n\nAhí ves la grabación y puedes descargar la guía 📘` },
+    { label: '3 · Si dice que no le llegó o no la ve',
+      note: 'Casi siempre es porque entró con otro correo. Revisa en el panel (Grabadas → Entregas) qué correo quedó registrado.',
+      txt: `Revisemos 💛 ¿Con qué correo entraste? Tiene que ser el mismo que me diste: [correo]` },
+  ];
+  const html = msgs.map((m, i) => { const mi = sm(m.txt); return `<div class="msg-step">
+      <div class="msg-head"><div class="msg-num">${i + 1}</div><div class="msg-lbl">${esc(m.label)}</div></div>
+      <div class="msg-body">${m.note ? `<div class="msg-note" style="margin-bottom:10px">💡 ${esc(m.note)}</div>` : ''}
+        <div class="msg-txt">${esc(m.txt)}</div>
+        <button class="copy-btn" onclick="cpIdx(this,${mi})">📋 Copiar mensaje</button></div></div>`; }).join('');
+  const stepLi = (n, t) => `<div style="display:flex;gap:10px;margin-bottom:9px"><div style="flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad-btn);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center">${n}</div><div style="font-size:13px;color:var(--gray);line-height:1.55">${t}</div></div>`;
+  document.getElementById('sc-step').innerHTML = `<div style="max-width:640px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button onclick="restart()" style="background:none;border:none;cursor:pointer;font-size:22px;color:var(--gray);line-height:1;padding:0">←</button>
+      <div style="font-size:18px;font-weight:800">🎬 Clase grabada pagada por link o Yape</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1f2a44,#5b8cf0);border-radius:12px;padding:14px 18px;color:#fff;font-size:13px;margin-bottom:16px;line-height:1.7">
+      <div style="font-weight:800;font-size:15px;margin-bottom:6px">📋 En resumen (3 pasos)</div>
+      1️⃣ Pídele <b>nombre completo + correo</b> (mensaje 1). <b>Sin formulario.</b><br>
+      2️⃣ Ponlo en el panel: <b>Grabadas → Dar acceso</b> (pasos abajo).<br>
+      3️⃣ Avísale que ya tiene acceso (mensaje 2).
+    </div>
+    <div style="background:#e8f5e9;border-left:3px solid #2ECC80;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--gray);margin-bottom:12px;line-height:1.6">
+      💡 <b>Lo normal:</b> si compra sola en la página con tarjeta, el acceso le llega solo. No haces nada.<br>
+      🛠️ <b>Esta tarjeta es para cuando pagó por otro lado:</b> link de Culqi que le generamos, Yape, Plin o PayPal a mano. Ahí el sistema no sabe quién es: tú le das el acceso.
+    </div>
+    ${html}
+    <div style="margin-top:26px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--dark)">🛠️ Dar acceso en el panel</div>
+    <div style="background:var(--surface,#f9f9f9);border-radius:12px;padding:16px 18px">
+      ${stepLi(1, 'Revisa que el pago <b>llegó de verdad</b> (Culqi, Yape o banco) y que el monto es el correcto. Si no lo puedes ver, pregúntale a Cami.')}
+      ${stepLi(2, 'Entra a <a href="https://cgc-reservas.vercel.app/admin/grabadas" target="_blank" style="color:inherit"><b>Panel → Grabadas</b></a> (en el menú, sección Clases). Se abre la pestaña <b>🎬 Entregas</b>.')}
+      ${stepLi(3, 'Busca el recuadro <b>"Dar acceso a una clase grabada"</b>.')}
+      ${stepLi(4, 'En <b>Clase</b> elige la que pagó (por ejemplo <b>El ABC del split sagital</b>).')}
+      ${stepLi(5, 'En <b>Personas</b> escribe en una sola línea: <b>Nombre Apellido, correo</b><br>Ejemplo: <code>Adriana Pérez, adriana@gmail.com</code>')}
+      ${stepLi(6, 'Deja marcado <b>"Avisarles por correo que ya tienen acceso"</b>.')}
+      ${stepLi(7, 'Toca <b>Dar acceso</b>. Arriba debe salir <b>"Acceso dado a 1 persona"</b>. Si sale "ya lo tenían", esa persona ya tenía la clase.')}
+      ${stepLi(8, 'Mándale el <b>mensaje 2</b> de arriba.')}
+    </div>
+    <div style="margin-top:18px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--dark)">⚠️ Ojo</div>
+    <div style="font-size:13px;color:var(--gray);line-height:1.7;background:#fff7e6;border-left:3px solid #F0A020;border-radius:0 8px 8px 0;padding:12px 16px">
+      • Una clase grabada <b>no es un paquete</b>: no va en "Pagos por confirmar" ni en la ficha como paquete. Va en <b>Grabadas → Dar acceso</b>.<br>
+      • <b>No mandes el formulario de grupales</b> (inscripcion-grupales): ese es solo para quien compra clases en vivo.<br>
+      • Revisa bien el correo antes de tocar "Dar acceso": si tiene un error, no va a poder ver la clase.<br>
+      • El ABC grabado <b>no trae certificado</b> (el certificado era solo para quien fue en vivo).<br>
+      • Anota la venta en el grupo de cierres como siempre.
+    </div>
+    <div style="text-align:center;margin-top:24px;margin-bottom:80px">
+      <button onclick="restart()" style="background:var(--grad-btn);color:#fff;border:none;border-radius:50px;padding:14px 32px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(232,48,42,.35)">🏠 Volver al inicio</button>
+    </div>
   </div>`;
   window.scrollTo(0, 0);
 }
